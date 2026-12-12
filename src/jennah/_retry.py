@@ -62,6 +62,7 @@ REPLAYABLE_READS = frozenset({
     _BILLING + "GetBillingState",
     _BILLING + "GetFormationTokenUsage",
     _PLATFORM + "ListLocations",
+    _PLATFORM + "GetCapabilities",
 })
 
 # Writes whose safety depends on the request; decided in safe_to_replay.
