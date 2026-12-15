@@ -41,6 +41,7 @@ from .credentials import (
 )
 from .datastore.v1 import data_pb2_grpc, dataset_pb2_grpc, schema_pb2_grpc
 from .errors import SessionExpiredError
+from .gateway.v1 import gateway_pb2_grpc
 from .memory import Agent, AsyncAgent
 from .platform.v1 import platform_pb2_grpc
 
@@ -107,6 +108,7 @@ class _Services:
         self.auth = auth_pb2_grpc.AuthServiceStub(channel)
         self.approvals = approval_pb2_grpc.ApprovalServiceStub(channel)
         self.billing = billing_pb2_grpc.BillingServiceStub(channel)
+        self.gateway = gateway_pb2_grpc.GatewayServiceStub(channel)
         self.platform = platform_pb2_grpc.PlatformServiceStub(channel)
 
     def stub(self, stub_class: Type[S]) -> S:

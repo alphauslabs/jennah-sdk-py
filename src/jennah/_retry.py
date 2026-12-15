@@ -28,6 +28,7 @@ _DATA = "/jennahapi.datastore.v1.DataService/"
 _AUTH = "/jennahapi.auth.v1.AuthService/"
 _APPROVAL = "/jennahapi.approval.v1.ApprovalService/"
 _BILLING = "/jennahapi.billing.v1.BillingService/"
+_GATEWAY = "/jennahapi.gateway.v1.GatewayService/"
 _PLATFORM = "/jennahapi.platform.v1.PlatformService/"
 
 # Every method that reads without writing: replaying one costs a round trip and
@@ -61,6 +62,11 @@ REPLAYABLE_READS = frozenset({
     _APPROVAL + "DescribeApprovalByToken",
     _BILLING + "GetBillingState",
     _BILLING + "GetFormationTokenUsage",
+    _GATEWAY + "GetGatewayStatus",
+    _GATEWAY + "ListGatewayPolicies",
+    _GATEWAY + "ListGatewayBudgets",
+    _GATEWAY + "ListGatewayEvents",
+    _GATEWAY + "GetGatewayUsage",
     _PLATFORM + "ListLocations",
     _PLATFORM + "GetCapabilities",
 })
@@ -138,6 +144,11 @@ NEVER_REPLAY = frozenset({
     _BILLING + "ResolveMarketplaceRegistration",
     # Commits the enterprise to more spend, and records each change.
     _BILLING + "SetFormationOverageCap",
+    # Gateway policy and budget mutations: administrative writes retried knowingly.
+    _GATEWAY + "UpsertGatewayPolicy",
+    _GATEWAY + "DeleteGatewayPolicy",
+    _GATEWAY + "UpsertGatewayBudget",
+    _GATEWAY + "DeleteGatewayBudget",
 })
 
 
