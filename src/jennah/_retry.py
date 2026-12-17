@@ -68,6 +68,8 @@ REPLAYABLE_READS = frozenset({
     _GATEWAY + "ListGatewayEvents",
     _GATEWAY + "GetGatewayUsage",
     _GATEWAY + "ListGatewayTokens",
+    _GATEWAY + "ListGatewayPrices",
+    _GATEWAY + "ResolveGatewayPrice",
     _PLATFORM + "ListLocations",
     _PLATFORM + "GetCapabilities",
 })
@@ -145,13 +147,15 @@ NEVER_REPLAY = frozenset({
     _BILLING + "ResolveMarketplaceRegistration",
     # Commits the enterprise to more spend, and records each change.
     _BILLING + "SetFormationOverageCap",
-    # Gateway policy, budget, and token mutations: administrative writes retried knowingly.
+    # Gateway policy, budget, token, and price mutations: administrative writes retried knowingly.
     _GATEWAY + "UpsertGatewayPolicy",
     _GATEWAY + "DeleteGatewayPolicy",
     _GATEWAY + "UpsertGatewayBudget",
     _GATEWAY + "DeleteGatewayBudget",
     _GATEWAY + "CreateGatewayToken",
     _GATEWAY + "RevokeGatewayToken",
+    _GATEWAY + "SetGatewayPrice",
+    _GATEWAY + "DeleteGatewayPrice",
 })
 
 
