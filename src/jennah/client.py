@@ -27,7 +27,7 @@ from ._transport import (
 )
 from .agent.v1 import agent_pb2_grpc, memory_pb2_grpc, scope_pb2_grpc
 from .approval.v1 import approval_pb2_grpc
-from .auth.v1 import auth_pb2, auth_pb2_grpc
+from .auth.v1 import auth_pb2, auth_pb2_grpc, oauth_pb2_grpc
 from .billing.v1 import billing_pb2_grpc
 from .credentials import (
     AsyncSessionSource,
@@ -106,6 +106,7 @@ class _Services:
         self.schema = schema_pb2_grpc.SchemaServiceStub(channel)
         self.data = data_pb2_grpc.DataServiceStub(channel)
         self.auth = auth_pb2_grpc.AuthServiceStub(channel)
+        self.oauth = oauth_pb2_grpc.OAuthServiceStub(channel)
         self.approvals = approval_pb2_grpc.ApprovalServiceStub(channel)
         self.billing = billing_pb2_grpc.BillingServiceStub(channel)
         self.gateway = gateway_pb2_grpc.GatewayServiceStub(channel)

@@ -26,6 +26,7 @@ _DATASET = "/jennahapi.datastore.v1.DatasetService/"
 _SCHEMA = "/jennahapi.datastore.v1.SchemaService/"
 _DATA = "/jennahapi.datastore.v1.DataService/"
 _AUTH = "/jennahapi.auth.v1.AuthService/"
+_OAUTH = "/jennahapi.auth.v1.OAuthService/"
 _APPROVAL = "/jennahapi.approval.v1.ApprovalService/"
 _BILLING = "/jennahapi.billing.v1.BillingService/"
 _GATEWAY = "/jennahapi.gateway.v1.GatewayService/"
@@ -56,6 +57,8 @@ REPLAYABLE_READS = frozenset({
     _AUTH + "ListRoles",
     _AUTH + "GetRole",
     _AUTH + "PollDeviceLogin",
+    _OAUTH + "DescribeOAuthRequest",
+    _OAUTH + "ListOAuthGrants",
     _APPROVAL + "GetApproval",
     _APPROVAL + "ListApprovals",
     _APPROVAL + "ListApprovers",
@@ -127,6 +130,15 @@ NEVER_REPLAY = frozenset({
     _AUTH + "Logout",
     _AUTH + "CreateApiKey",
     _AUTH + "RevokeApiKey",
+    # OAuth 2.1 authorization server mutations and token exchanges. Replaying a
+    # code exchange or refresh triggers single-use or reuse revocation.
+    _OAUTH + "RegisterOAuthClient",
+    _OAUTH + "StartOAuthAuthorization",
+    _OAUTH + "ApproveOAuthRequest",
+    _OAUTH + "DenyOAuthRequest",
+    _OAUTH + "ExchangeOAuthToken",
+    _OAUTH + "RevokeOAuthToken",
+    _OAUTH + "RevokeOAuthGrant",
     # Ripple sign-in: a replayed wrong password counts toward Ripple's lockout,
     # a replayed email-code request sends another email.
     _AUTH + "RipplePasswordLogin",
