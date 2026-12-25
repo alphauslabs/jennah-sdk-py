@@ -1,15 +1,20 @@
 ## jennah-sdk-py
 
-The Python SDK for [Jennah](https://jennah.nightblue.io/), the memory and context
-platform for AI agents.
+The Python SDK for [Jennah](https://getjennah.alphaus.cloud/), the governance
+control plane (LLM and MCP policies, gateway-enforced human approvals,
+fail-closed USD and token budgets, model pricing, and remote gateways) and
+shared memory and context platform (unified agent memory, datasets, and human
+approvals) for AI agents.
 
 ```sh
 pip install jennah-sdk-py
 ```
 
+Requires Python 3.10 or later.
+
 ## Store and recall a memory
 
-Sign in once with the [`jnh` CLI](https://jennah.nightblue.io/docs/cli/)
+Sign in once with the [`jnh` CLI](https://getjennah.alphaus.cloud/docs/cli/)
 (`jnh login`), or set `JENNAH_API_KEY`. Then:
 
 ```python
@@ -74,7 +79,7 @@ async def main():
 asyncio.run(main())
 ```
 
-Use `Client` in scripts, notebooks and evaluation harnesses; use `AsyncClient`
+Use `Client` in scripts, notebooks, and evaluation harnesses; use `AsyncClient`
 inside an agent framework or any other asyncio program.
 
 ## Every operation, already authenticated
@@ -84,21 +89,50 @@ credentialed connection, so every operation is callable without a wrapper:
 
 ```python
 from jennah.agent.v1 import scope_pb2
+from jennah.gateway.v1 import gateway_pb2
 
 client.scopes.ListScopes(scope_pb2.ListScopesRequest())
 client.memory.InspectMemory(...)
 client.datasets.ListDatasets(...)
+client.gateway.GetGatewayStatus(gateway_pb2.GetGatewayStatusRequest())
+client.gateway.ListGatewayTokens(gateway_pb2.ListGatewayTokensRequest())
 ```
 
 The services are `agents`, `memory`, `scopes`, `datasets`, `schema`, `data`,
-`auth`, `approvals`, `billing` and `platform`. For a service added after your SDK
-version, `client.stub(SomeServiceStub)` binds it the same way. Never build your
-own channel to reach one: you would lose credential renewal.
+`auth`, `oauth`, `approvals`, `billing`, `gateway`, and `platform`. For a
+service added after your SDK version, `client.stub(SomeServiceStub)` binds it
+the same way. Never build your own channel to reach one: you would lose
+credential renewal.
 
 `client.agent(id)` adds the memory shortcuts, each one single-section call:
 `memory.commit(...)` and `memory.query(...)` (any request field, as keywords),
 `logs.create`/`logs.recent`, `vectors.upsert`/`vectors.search`, and
 `graph.write`/`graph.query`.
+
+## Connection
+
+By default the client connects over TLS to `jennah-grpc.alphaus.cloud:443`
+(`DEFAULT_ENDPOINT`). This is distinct from the HTTP gateway at
+`jennah.alphaus.cloud`. For self-hosted deployments, pass `endpoint=` with your
+gRPC server address (and `insecure=True` only for local or test servers without
+TLS).
+
+## Errors and retries
+
+Platform calls raise `grpc.RpcError`. `code(err)` returns the `grpc.StatusCode`
+and follows `__cause__` when an SDK error wraps a platform rejection. The SDK's
+own errors (subclasses of `JennahError`) are `NoCredentialError`,
+`CorruptSessionError`, `SessionExpiredError`, `CredentialRefusedError`, and
+`SessionPersistError`. `is_unauthenticated(err)` and `is_transient(err)` cover
+the two statuses most callers branch on.
+
+Calls that are safe to repeat are retried automatically after `UNAVAILABLE`
+(up to 3 attempts by default via `RetryPolicy`): reads, and writes whose
+request proves idempotency (`CommitMemory` without `log`, `CommitData` with
+`idempotency_key`, `CreateApproval` with `request_key`, and `FormMemory` /
+`SubmitFormation` with `formation_key`). Nothing else is retried. Pass
+`retry=RetryPolicy(disabled=True)`, or customize `max_attempts`, `base_backoff`,
+and `max_backoff`, to change that.
 
 ## Credentials
 
