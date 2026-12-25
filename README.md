@@ -2,8 +2,8 @@
 
 The Python SDK for [Jennah](https://getjennah.alphaus.cloud/), the governance
 control plane (LLM and MCP policies, gateway-enforced human approvals,
-fail-closed USD and token budgets, model pricing, and remote gateways) and
-shared memory and context platform (unified agent memory, datasets, and human
+fail-closed USD and token budgets, model pricing, and remote gateways), shared
+memory, and context platform (unified agent memory, datasets, and human
 approvals) for AI agents.
 
 ```sh
