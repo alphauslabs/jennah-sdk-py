@@ -70,6 +70,7 @@ REPLAYABLE_READS = frozenset({
     _GATEWAY + "ListGatewayBudgets",
     _GATEWAY + "ListGatewayEvents",
     _GATEWAY + "GetGatewayUsage",
+    _GATEWAY + "GetGatewayUsageSeries",
     _GATEWAY + "ListGatewayTokens",
     _GATEWAY + "ListGatewayPrices",
     _GATEWAY + "ResolveGatewayPrice",
